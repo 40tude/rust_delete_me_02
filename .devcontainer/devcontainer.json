@@ -1,0 +1,16 @@
+{
+  "name": "${localWorkspaceFolderBasename}",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "devuser",
+  "mounts": [
+    "source=${localEnv:USERPROFILE}\\AppData\\Roaming\\GitHub CLI,target=/home/devuser/.config/gh,type=bind",
+    "source=${localWorkspaceFolderBasename}_claude_home,target=/home/devuser/.claude,type=volume",
+    // "source=${localEnv:USERPROFILE}\\.claude,target=/home/devuser/.claude,type=bind",
+    "source=${localWorkspaceFolderBasename}_target,target=/home/devuser/rust_target,type=volume"
+  ],
+  "postCreateCommand": "cp /workspace/.devcontainer/CLAUDE.md /home/devuser/.claude/CLAUDE.md && cp /workspace/.devcontainer/settings.json /home/devuser/.claude/settings.json",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "workspaceFolder": "/workspace"
+}
